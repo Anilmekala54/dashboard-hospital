@@ -1,0 +1,83 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+}
+
+.content-wrapper {
+  padding: 20px;
+}
+
+.content-grid {
+  display: grid;
+  /* This grid layout is the core of the responsiveness.
+    'auto-fit' tries to fit as many columns as possible.
+    'minmax(350px, 1fr)' means each column will be at least 350px
+    but can grow to 1fr (fractional unit). This creates a
+    responsive grid without media queries.
+  */
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+/* For this specific 3-column-style layout from XD, 
+  we can be more explicit for larger screens.
+*/
+.main-dashboard {
+  display: grid;
+  gap: 24px;
+  
+  /* We define 4 columns. The patient list will take 3,
+    and the profile/history will take 1.
+  */
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.dashboard-left {
+  /* Span 3 of the 4 columns */
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-right {
+  /* Span 1 of the 4 columns */
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Responsive stacking for tablets and smaller.
+  When the screen is 1024px or less...
+*/
+@media (max-width: 1024px) {
+  .main-dashboard {
+    /* Stack them into a single column */
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-left, .dashboard-right {
+    /* Reset the column span */
+    grid-column: span 1;
+  }
+}
+
+/* On mobile, the sidebar will likely be hidden (not required by
+  the test), but we make sure the app container stacks.
+*/
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .content-wrapper {
+    padding: 10px;
+  }
+}

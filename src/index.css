@@ -1,0 +1,38 @@
+/* Import the font */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
+
+/* Define CSS Variables from Adobe XD */
+:root {
+  --font-family-main: 'Manrope', sans-serif;
+  
+  --color-primary: #01F0D0;
+  --color-background: #F6F7F8;
+  --color-white: #FFFFFF;
+  --color-card-shadow: #E0E0E0;
+  
+  --color-text-primary: #072635;
+  --color-text-secondary: #707070;
+  
+  --color-accent-pink: #E66FF0;
+  --color-accent-purple: #8C6FF0;
+}
+
+/* Basic Resets */
+body {
+  margin: 0;
+  font-family: var(--font-family-main);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  font-weight: 600;
+}
+
+
